@@ -66,7 +66,7 @@ input {
 
     // Focus windows and outputs automatically when moving the mouse into them.
     // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
-    // focus-follows-mouse max-scroll-amount="0%"
+    focus-follows-mouse max-scroll-amount="0%"
 }
 
 // You can configure outputs by their name, which you can find
@@ -278,7 +278,7 @@ hotkey-overlay {
 // Additionally, clients will be informed that they are tiled, removing some client-side rounded corners.
 // This option will also fix border/focus ring drawing behind some semitransparent windows.
 // After enabling or disabling this, you need to restart the apps for this to take effect.
-// prefer-no-csd
+prefer-no-csd
 
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
@@ -341,6 +341,13 @@ window-rule {
     clip-to-geometry true
 }
 
+// Always draw the focus ring/border as an actual border around the window,
+// instead of a solid rectangle behind it. prefer-no-csd covers most clients;
+// this rule handles the rest (e.g. clients that insist on client-side decorations).
+window-rule {
+    draw-border-with-background false
+}
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -355,6 +362,12 @@ binds {
     // Alt-Shift-/, which is usually the same as Alt-?,
     // shows a list of important hotkeys.
     Alt+Shift+Slash { show-hotkey-overlay; }
+
+    // Voice dictation mode controls. These are handled natively by niri and
+    // signal the running voice-stt.py process, so they work reliably on Wayland.
+    Alt+Shift+Space hotkey-overlay-title="Voice: Toggle Typing/Command mode" { spawn "/home/l0wkey/code/voice/voice-control" "toggle"; }
+    Alt+Shift+T hotkey-overlay-title="Voice: Typing mode" { spawn "/home/l0wkey/code/voice/voice-control" "typing"; }
+    Alt+Shift+C hotkey-overlay-title="Voice: Command mode" { spawn "/home/l0wkey/code/voice/voice-control" "command"; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Alt+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "kitty"; }
@@ -655,4 +668,11 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Alt+Shift+P { power-off-monitors; }
+}
+
+
+
+// i dont know what this does 
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
 }
