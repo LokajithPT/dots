@@ -1,0 +1,137 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  swaylock — Catppuccin Mocha
+#  swaylock-effects 1.7.0.0 · niri 26.04 · 1920x1080 @ 1x · Iris Xe
+#
+#  Palette reference (github.com/catppuccin/mocha):
+#    crust    #11111b    mantle  #181825    base    #1e1e2e
+#    surface0 #313244    surface1 #45475a    overlay0 #6c7086
+#    subtext0 #a6adc8    text    #cdd6f4
+#    green    #a6e3a1    yellow  #f9e2af    peach   #fab387
+#    red      #f38ba8    maroon  #eba0ac    mauve   #cba6f7
+# ═══════════════════════════════════════════════════════════════════════════
+
+
+# ─── Session ──────────────────────────────────────────────────────────────────
+
+daemonize
+ignore-empty-password
+show-failed-attempts
+
+# NOTE — these three are inert under niri and are intentionally left off.
+#
+#   screenshots     needs wlr-screencopy-unstable-v1 to grab the desktop on a
+#                   failed attempt. niri does not implement it, so swaylock
+#                   force-disables the option itself (main.c:683).
+#   fade-in         same dependency — swaylock sets fade_in = 0 at main.c:684.
+#   effect-*        image-only. render.c:95 gates every effect behind
+#                   `if (surface->image && ...)`, so blur / vignette / greyscale
+#                   are no-ops unless an `image` is configured. There is none
+#                   here, so the background is a flat fill.
+#
+# Re-enable them if you ever move back to sway/Hyprland *and* add an image:
+#   screenshots
+#   fade-in=0.3
+#   image=~/Pictures/wall.png
+#   scaling=fill
+#   effect-scale=4            # render at 1/4 res -> far cheaper blur
+#   effect-blur=9x5
+#   effect-vignette=0.5:0.4
+#   effect-greyscale
+
+
+# ─── Clock ───────────────────────────────────────────────────────────────────
+#
+# font-size controls ONLY the first line (the time). render.c:361 hardcodes the
+# second line to `indicator-radius / 6`, so the date scales with the ring and
+# cannot be sized independently: 32 vs 21.7px is the hierarchy you get.
+#
+# datestr is abbreviated on purpose. JetBrains Mono advances exactly 0.6em, so
+# date width as a fraction of the inner diameter works out to len * 0.05 —
+# a ratio that is INDEPENDENT of indicator-radius. Radius cannot buy clearance;
+# only fewer characters can. Swept over two years, "%a, %b %-d" maxes out at 11
+# chars ("Fri, Jan 10") = 55% of the inner diameter. The old "%A, %b %e" peaks at
+# 17 chars ("Wednesday, Jan  1") = 85%, and %e pads single digits, which renders
+# as a stray double space: "Oct  4".
+
+clock
+timestr=%H:%M
+datestr=%a, %b %-d
+font=JetBrainsMono Nerd Font
+font-size=32
+
+
+# ─── Surface ─────────────────────────────────────────────────────────────────
+
+color=11111b
+
+
+# ─── Indicator · idle & typing ───────────────────────────────────────────────
+
+indicator
+indicator-idle-visible
+
+# 2 * (radius - thickness / 2) = 248px inner diameter at these values.
+indicator-radius=130
+indicator-thickness=12
+
+ring-color=45475a
+inside-color=1e1e2e
+line-color=6c7086
+key-hl-color=cba6f7
+bs-hl-color=eba0ac
+separator-color=00000000
+text-color=cdd6f4
+
+
+# ─── State · cleared ─────────────────────────────────────────────────────────
+#
+# Recedes rather than competes: dimmer ring + darker disc, so the empty prompt
+# reads as "nothing typed" instead of shouting for attention.
+
+ring-clear-color=313244
+inside-clear-color=181825
+line-clear-color=45475a
+text-clear-color=a6adc8
+text-clear=Locked
+
+
+# ─── State · verifying ───────────────────────────────────────────────────────
+
+ring-ver-color=a6e3a1
+inside-ver-color=1e1e2e
+line-ver-color=a6e3a1
+text-ver-color=cdd6f4
+text-ver=Checking
+
+
+# ─── State · wrong ───────────────────────────────────────────────────────────
+
+ring-wrong-color=f38ba8
+inside-wrong-color=1e1e2e
+line-wrong-color=f38ba8
+text-wrong-color=f38ba8
+text-wrong=Try Again
+
+
+# ─── State · caps lock ───────────────────────────────────────────────────────
+#
+# indicator-caps-lock lights up both the text and the typing arc. Without it
+# caps lock renders no indication at all.
+
+indicator-caps-lock
+ring-caps-lock-color=f9e2af
+inside-caps-lock-color=1e1e2e
+line-caps-lock-color=f9e2af
+text-caps-lock-color=f9e2af
+caps-lock-key-hl-color=f9e2af
+caps-lock-bs-hl-color=fab387
+text-caps-lock=Caps Lock
+
+
+# ─── Deliberately unset ──────────────────────────────────────────────────────
+#
+# show-keyboard-layout  you have a single "us" layout (localectl), so it would
+#                       render a permanent "us" label under the ring.
+# grace / grace-no-*     would add a second unauthenticated path on top of the
+#                       ignore-empty-password you already opted into.
+# line-uses-inside/ring  would override the per-state line-* colours above.
