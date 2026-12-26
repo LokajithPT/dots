@@ -1,0 +1,4 @@
+# This file contains fish universal variable definitions.
+# VERSION: 3.0
+SETUVAR __fish_initialized:4300
+SETUVAR fish_user_paths:/home/l0wkey/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin\x1e/home/l0wkey/\x2eopencode/bin\x1e/home/l0wkey/\x2espicetify\x1e/home/l0wkey/apps/JetBrains\x20Rider\x2d2026\x2e2\x2e0\x2e2/bin\x1e/home/l0wkey/\x2enpm\x2dglobal/bin\x1e/home/l0wkey/Android/Sdk/platform\x2dtools\x1e/home/l0wkey/Android/Sdk/cmdline\x2dtools/latest/bin\x1e/home/l0wkey/\x2ecargo/bin\x1e/home/l0wkey/\x2elocal/bin
